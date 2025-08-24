@@ -1,124 +1,170 @@
-<!DOCTYPE html>
-<html lang="{{ str_replace('_', '-', app()->getLocale()) }}" class="dark">
-    <head>
-        @include('partials.head')
-    </head>
-    <body class="min-h-screen bg-white dark:bg-zinc-800">
-        <flux:header container class="border-b border-zinc-200 bg-zinc-50 dark:border-zinc-700 dark:bg-zinc-900">
-            <flux:sidebar.toggle class="lg:hidden" icon="bars-2" inset="left" />
+    <style>
+        button:hover {
+            cursor: pointer;
+        }
 
-            <a href="{{ route('dashboard') }}" class="ms-2 me-5 flex items-center space-x-2 rtl:space-x-reverse lg:ms-0" wire:navigate>
-                <x-app-logo />
-            </a>
+        .stats-card:hover {
+            transform: translateY(-5px);
+            border-color: #A47A61;
+        }
+    </style>
+    <div class="relative w-full min-h-screen overflow-hidden mx-auto bg-white">
+        <!-- Header Section -->
+        <section class="relative w-full h-screen overflow-hidden bg-gradient-to-br from-[#10335d] to-[#1a4570]">
+            <!-- Background ellipses -->
+            <div class="absolute -top-1/2 -left-1/5 w-2/5 h-[92.8%] rounded-full bg-[#ca7847] blur-[161px] opacity-70"></div>
+            <div class="absolute top-1/2 right-1/5 w-2/5 h-[92.8%] rounded-full bg-[#ca7847] blur-[161px] opacity-70"></div>
 
-            <flux:navbar class="-mb-px max-lg:hidden">
-                <flux:navbar.item icon="layout-grid" :href="route('dashboard')" :current="request()->routeIs('dashboard')" wire:navigate>
-                    {{ __('Dashboard') }}
-                </flux:navbar.item>
-            </flux:navbar>
+            <!-- Background image -->
+            <div class="absolute inset-0">
+                <!-- Your original image will be loaded here -->
+                <img src="{{ asset('images/Frame 2.webp') }}" class="w-full h-full object-cover object-center sm:object-top md:object-center lg:object-bottom" alt="Background">
+            </div>
 
-            <flux:spacer />
+            <!-- Navigation -->
+            <nav class="absolute top-8 left-1/2 transform -translate-x-1/2 w-5/6 bg-white rounded-3xl px-6 py-4 flex items-center justify-between z-10 shadow-md">
+                <!-- Logo -->
+                <div class="flex items-center space-x-4 rtl:space-x-reverse">
+                    <img src="{{ asset('images/traveller-throne2.webp') }}" 
+                        alt="Logo" 
+                        class="h-12 w-auto object-contain transition-transform duration-300 hover:scale-105">
+                </div>
 
-            <flux:navbar class="me-1.5 space-x-0.5 rtl:space-x-reverse py-0!">
-                <flux:tooltip :content="__('Search')" position="bottom">
-                    <flux:navbar.item class="!h-10 [&>div>svg]:size-5" icon="magnifying-glass" href="#" :label="__('Search')" />
-                </flux:tooltip>
-                <flux:tooltip :content="__('Repository')" position="bottom">
-                    <flux:navbar.item
-                        class="h-10 max-lg:hidden [&>div>svg]:size-5"
-                        icon="folder-git-2"
-                        href="https://github.com/laravel/livewire-starter-kit"
-                        target="_blank"
-                        :label="__('Repository')"
-                    />
-                </flux:tooltip>
-                <flux:tooltip :content="__('Documentation')" position="bottom">
-                    <flux:navbar.item
-                        class="h-10 max-lg:hidden [&>div>svg]:size-5"
-                        icon="book-open-text"
-                        href="https://laravel.com/docs/starter-kits#livewire"
-                        target="_blank"
-                        label="Documentation"
-                    />
-                </flux:tooltip>
-            </flux:navbar>
+                <!-- Desktop Navigation -->
+                <div class=" custom:hidden flex items-center gap-8">
+                    <a href="#" class="nav-link-active font-bold">{{ __('home') }}</a>
+                    <a href="#" class="nav-link font-bold">{{ __('about') }}</a>
+                    <a href="#" class="nav-link font-bold">{{ __('vision') }}</a>
+                    <a href="#" class="nav-link font-bold">{{ __('services') }}</a>
+                    <a href="#" class="nav-link font-bold">{{ __('partners') }}</a>
+                    <a href="#" class="nav-link font-bold">{{ __('contact') }}</a>
+                </div>
 
-            <!-- Desktop User Menu -->
-            <flux:dropdown position="top" align="end">
-                <flux:profile
-                    class="cursor-pointer"
-                    :initials="auth()->user()->initials()"
-                />
+                <!-- Desktop Right Section -->
+                <div class=" custom:hidden flex items-center gap-4 ">
+                    <div class="language-switcher flex gap-2 text-sm font-medium">
+                        @if(app()->getLocale() === 'ar')
+                            <a href="{{ route('language.switch', 'en') }}" class="text-gray-600 hover:text-primary">EN</a>
+                        @else
+                            <a href="{{ route('language.switch', 'ar') }}" class="text-gray-600 hover:text-primary">عربي</a>
+                        @endif
+                    </div>
 
-                <flux:menu>
-                    <flux:menu.radio.group>
-                        <div class="p-0 text-sm font-normal">
-                            <div class="flex items-center gap-2 px-1 py-1.5 text-start text-sm">
-                                <span class="relative flex h-8 w-8 shrink-0 overflow-hidden rounded-lg">
-                                    <span
-                                        class="flex h-full w-full items-center justify-center rounded-lg bg-neutral-200 text-black dark:bg-neutral-700 dark:text-white"
-                                    >
-                                        {{ auth()->user()->initials() }}
-                                    </span>
-                                </span>
+                    <button class="btn-primary flex items-center gap-2 px-8! py-3! ">
+                        {{ __('start_journey') }}
+                        <img src="{{ asset('images/right-arrow.svg') }}" alt="Arrow" class="w-5 h-5 object-contain">
+                    </button>
+                </div>
 
-                                <div class="grid flex-1 text-start text-sm leading-tight">
-                                    <span class="truncate font-semibold">{{ auth()->user()->name }}</span>
-                                    <span class="truncate text-xs">{{ auth()->user()->email }}</span>
-                                </div>
-                            </div>
-                        </div>
-                    </flux:menu.radio.group>
+                <!-- Hamburger Button -->
+                <button id="hamburger-btn" class="custom:flex hidden  items-center text-gray-700 focus:outline-none">
+                    <!-- Hamburger icon -->
+                    <svg id="hamburger-icon" xmlns="http://www.w3.org/2000/svg" class="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                    </svg>
+                    <!-- Close icon (hidden by default) -->
+                    <svg id="close-icon" xmlns="http://www.w3.org/2000/svg" class="w-7 h-7 hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                    </svg>
+                </button>
+            </nav>
 
-                    <flux:menu.separator />
+            <!-- Mobile Menu -->
+            <div id="mobile-menu" class="mobile-menu absolute top-20 left-0 w-full bg-white shadow-lg rounded-2xl p-6 custom-hidden z-20">
+                <div class="flex flex-col items-center gap-4">
+                    <a href="#" class="nav-link-active font-bold">{{ __('home') }}</a>
+                    <a href="#" class="nav-link font-bold">{{ __('about') }}</a>
+                    <a href="#" class="nav-link font-bold">{{ __('vision') }}</a>
+                    <a href="#" class="nav-link font-bold">{{ __('services') }}</a>
+                    <a href="#" class="nav-link font-bold">{{ __('partners') }}</a>
+                    <a href="#" class="nav-link font-bold">{{ __('contact') }}</a>
 
-                    <flux:menu.radio.group>
-                        <flux:menu.item :href="route('settings.profile')" icon="cog" wire:navigate>{{ __('Settings') }}</flux:menu.item>
-                    </flux:menu.radio.group>
+                    <div class="language-switcher flex gap-2 text-sm font-medium mt-4">
+                        <a href="{{ route('language.switch', 'ar') }}" class="{{ app()->getLocale() === 'ar' ? 'text-primary font-semibold' : 'text-gray-600 hover:text-primary' }}">عربي</a>
+                        <span class="text-gray-400">|</span>
+                        <a href="{{ route('language.switch', 'en') }}" class="{{ app()->getLocale() === 'en' ? 'text-primary font-semibold' : 'text-gray-600 hover:text-primary' }}">EN</a>
+                    </div>
 
-                    <flux:menu.separator />
+                    <button class="btn-primary w-full mt-4 flex items-center justify-center gap-2">
+                        {{ __('start_journey') }}
+                        <!-- Your original arrow icon will be loaded here -->
+                        <img src="{{ asset('images/right-arrow.svg') }}" alt="Arrow" class="w-5 h-5 object-contain">
+                    </button>
+                </div>
+            </div>
 
-                    <form method="POST" action="{{ route('logout') }}" class="w-full">
-                        @csrf
-                        <flux:menu.item as="button" type="submit" icon="arrow-right-start-on-rectangle" class="w-full">
-                            {{ __('Log Out') }}
-                        </flux:menu.item>
-                    </form>
-                </flux:menu>
-            </flux:dropdown>
-        </flux:header>
+            <!-- Hero Content -->
+            <div class="absolute inset-0 flex items-center justify-center z-5">
+                <div class="text-center max-w-4xl px-6">
+                    <p class="text-2xl md:text-3xl lg:text-4xl font-bold text-white mb-4">
+                        {{ __('greeting') }}
+                    </p>
+                    <h2 class="text-3xl md:text-4xl lg:text-5xl font-bold text-white mb-8">
+                        {{ __('title') }}
+                    </h2>
+                    <p class="text-lg md:text-3xl text-white mb-5 max-w-3xl mx-auto">
+                        {{ __('subtitle') }}
+                    </p>
+                    <p class="text-base md:text-lg text-white mb-12 max-w-3xl mx-auto opacity-90">
+                        {{ __('description') }}
+                    </p>
+                    
+                    <!-- CTA Buttons -->
+                    <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                        <button class="bg-[#a47a61] text-white px-8 py-3 rounded-full font-medium hover:bg-[#8a6551] transition-colors btn-primary flex items-center gap-2">
+                             <img src="{{ asset('images/right-arrow.svg') }}" alt="Arrow" class="w-6 h-6 object-contain">
+                             {{ __('start_journey') }}
+                         </button>
+                        <button class="border border-[#a47a61] px-8 py-3 rounded-full bg-white text-[#a47a61] font-medium hover:shadow-2xl hover:brightness-90 transition-colors flex items-center gap-2">
+                            <img src="{{ asset('images/Frame (100).webp') }}" alt="Arrow" class="w-6 h-6 object-contain">
+                            {{ __('contact_us') }}
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <style>
+                    .nav-link {
+                        color: #4B5563;
+                        transition: color 0.3s;
+                    }
+                    .nav-link:hover {
+                        color: #A47A61;
+                    }
+                    .nav-link-active {
+                        color: #A47A61;
+                    }
+                    .btn-primary {
+                        background-color: #A47A61;
+                        color: white;
+                        padding: 0.5rem 1.5rem;
+                        border-radius: 9999px;
+                        font-weight: 500;
+                        transition: background-color 0.3s;
+                    }
+                    .btn-primary:hover {
+                        background-color: #8a6551;
+                    }
+                    .mobile-menu {
+                        display: none;
+                        animation: fadeIn 0.3s ease-out forwards;
+                    }
+                    .mobile-menu.active {
+                        display: block;
+                    }
+                    @keyframes fadeIn {
+                        from { opacity: 0; transform: translateY(-10px); }
+                        to { opacity: 1; transform: translateY(0); }
+                    }
+                    [x-cloak] { display: none !important; }
 
-        <!-- Mobile Menu -->
-        <flux:sidebar stashable sticky class="lg:hidden border-e border-zinc-200 bg-zinc-50 dark:border-zinc-700 dark:bg-zinc-900">
-            <flux:sidebar.toggle class="lg:hidden" icon="x-mark" />
-
-            <a href="{{ route('dashboard') }}" class="ms-1 flex items-center space-x-2 rtl:space-x-reverse" wire:navigate>
-                <x-app-logo />
-            </a>
-
-            <flux:navlist variant="outline">
-                <flux:navlist.group :heading="__('Platform')">
-                    <flux:navlist.item icon="layout-grid" :href="route('dashboard')" :current="request()->routeIs('dashboard')" wire:navigate>
-                    {{ __('Dashboard') }}
-                    </flux:navlist.item>
-                </flux:navlist.group>
-            </flux:navlist>
-
-            <flux:spacer />
-
-            <flux:navlist variant="outline">
-                <flux:navlist.item icon="folder-git-2" href="https://github.com/laravel/livewire-starter-kit" target="_blank">
-                {{ __('Repository') }}
-                </flux:navlist.item>
-
-                <flux:navlist.item icon="book-open-text" href="https://laravel.com/docs/starter-kits#livewire" target="_blank">
-                {{ __('Documentation') }}
-                </flux:navlist.item>
-            </flux:navlist>
-        </flux:sidebar>
-
-        {{ $slot }}
-
-        @fluxScripts
-    </body>
-</html>
+                    /* The breakpoint */
+                    @media (max-width: 956px) {
+                        .custom\:hidden {
+                            display: none;
+                        }
+                        .custom\:flex {
+                            display: flex;
+                        }
+                    }
+            </style>
+        </section>
