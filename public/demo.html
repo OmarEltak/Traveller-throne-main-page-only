@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>عرش المسافر للسفر والسياحة</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Arabic Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'arabic': ['IBM Plex Sans Arabic', 'sans-serif'],
+                        'inter': ['Inter', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        .hero-bg {
+            background: linear-gradient(rgba(16, 51, 93, 0.8), rgba(16, 51, 93, 0.8)), 
+                        url('./images/Frame 2.webp') center/cover no-repeat;
+        }
+        [dir="rtl"] .rtl-flip {
+            transform: scaleX(-1);
+        }
+    </style>
+</head>
+<body class="min-h-screen bg-gray-50 font-arabic">
+    <!-- Hero Section -->
+    <div class="relative min-h-screen hero-bg overflow-hidden">
+        <!-- Decorative blur elements -->
+        <div class="absolute top-20 left-20 md:top-40 md:left-40 w-48 h-48 md:w-96 md:h-96 bg-orange-400 rounded-full opacity-30 blur-3xl"></div>
+        <div class="absolute -top-20 -right-20 md:-top-40 md:-right-40 w-48 h-48 md:w-96 md:h-96 bg-orange-400 rounded-full opacity-30 blur-3xl"></div>
+        
+        <!-- Navigation Header -->
+        <nav class="relative z-10 mx-4 lg:mx-24 mt-8">
+            <div class="bg-white rounded-3xl px-6 py-4 flex flex-col lg:flex-row items-center justify-between gap-4">
+                <!-- Logo and Mobile Menu Button -->
+                <div class="flex items-center justify-between w-full lg:w-auto">
+                    <img src="./images/Frame 2.webp" alt="Logo" class="w-16 h-12 object-contain">
+                    
+                    <!-- Mobile Menu Button -->
+                    <button onclick="toggleMobileMenu()" class="lg:hidden text-gray-600 hover:text-orange-600 transition-colors">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                        </svg>
+                    </button>
+                </div>
+                
+                <!-- Navigation Links - Hidden on mobile -->
+                <div class="hidden lg:flex items-center gap-8">
+                    <a href="#" class="text-orange-600 font-medium text-lg hover:text-orange-700 transition-colors">الرئيسية</a>
+                    <a href="#" class="text-gray-800 font-medium text-lg hover:text-orange-600 transition-colors">من نحن</a>
+                    <a href="#" class="text-gray-800 font-medium text-lg hover:text-orange-600 transition-colors">رؤيتنا</a>
+                    <a href="#" class="text-gray-800 font-medium text-lg hover:text-orange-600 transition-colors">خدماتنا</a>
+                    <a href="#" class="text-gray-800 font-medium text-lg hover:text-orange-600 transition-colors">شركاؤنا</a>
+                    <a href="#" class="text-gray-800 font-medium text-lg hover:text-orange-600 transition-colors">تواصل معنا</a>
+                </div>
+                
+                <!-- CTA and Language Switcher -->
+                <div class="flex items-center gap-4">
+                    <!-- Language Switcher -->
+                    <div class="flex bg-gray-100 rounded-full p-1">
+                        <a href="#" class="px-3 py-1 rounded-full text-sm font-medium transition-all bg-orange-600 text-white">
+                            العربية
+                        </a>
+                        <a href="#" class="px-3 py-1 rounded-full text-sm font-medium transition-all text-gray-600 hover:text-orange-600">
+                            English
+                        </a>
+                    </div>
+                    
+                    <!-- CTA Button -->
+                    <button class="bg-orange-600 hover:bg-orange-700 text-white px-6 py-3 rounded-full font-medium text-lg transition-colors duration-300 flex items-center gap-2">
+                        إبدأ رحلتك الآن
+                        <svg class="w-6 h-6 rtl-flip" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m9 5l7 7-7 7"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </nav>
+        
+        <!-- Hero Content -->
+        <div class="relative z-10 flex flex-col items-center justify-center min-h-[calc(100vh-120px)] px-4 text-center">
+            <div class="max-w-4xl mx-auto">
+                <!-- Main Heading -->
+                <div class="mb-6">
+                    <h1 class="text-white font-bold text-3xl md:text-5xl lg:text-6xl leading-tight mb-4">
+                        مرحباً بكم في
+                    </h1>
+                    <h2 class="text-white font-bold text-4xl md:text-6xl lg:text-7xl leading-tight">
+                        عرش المسافر للسفر والسياحة
+                    </h2>
+                </div>
+                
+                <!-- Subtitle and Description -->
+                <div class="mb-8 space-y-4">
+                    <p class="text-white font-medium text-xl md:text-2xl lg:text-3xl leading-relaxed">
+                        وجهتك اﻷوﱃ نحو عالم من الخدمات السياحية المتكاملة
+                    </p>
+                    <p class="text-white text-base md:text-lg lg:text-xl leading-relaxed max-w-3xl mx-auto opacity-90">
+                        نحن في عرش المسافر نقدم لك حلول ذكية وسريعة لتأشيرات السفر بمختلف أنواعها, بالإضافة إلى خدمات متنوعة تسهل رحلتك من البداية حتى الوصول
+                    </p>
+                </div>
+                
+                <!-- Action Buttons -->
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                    <!-- Contact Button -->
+                    <button class="bg-white hover:bg-gray-50 text-orange-600 border border-orange-600 px-8 py-4 rounded-full font-medium text-lg transition-all duration-300 flex items-center gap-3 w-full sm:w-auto justify-center">
+                        تواصل معنا
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path>
+                        </svg>
+                    </button>
+                    
+                    <!-- Start Journey Button -->
+                    <button class="bg-orange-600 hover:bg-orange-700 text-white px-8 py-4 rounded-full font-medium text-lg transition-all duration-300 flex items-center gap-3 w-full sm:w-auto justify-center">
+                        إبدأ رحلتك الآن
+                        <svg class="w-6 h-6 rtl-flip" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m9 5l7 7-7 7"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Mobile Navigation Menu (Hidden by default) -->
+        <div class="lg:hidden fixed inset-0 bg-black bg-opacity-50 z-50 hidden" id="mobile-menu">
+            <div class="bg-white h-full w-64 mr-auto p-6">
+                <div class="flex justify-between items-center mb-8">
+                    <img src="./images/Frame 2.webp" alt="Logo" class="w-12 h-9 object-contain">
+                    <button onclick="toggleMobileMenu()" class="text-gray-600">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                        </svg>
+                    </button>
+                </div>
+                
+                <nav class="space-y-4">
+                    <a href="#" class="block text-orange-600 font-medium text-lg py-2">الرئيسية</a>
+                    <a href="#" class="block text-gray-800 font-medium text-lg py-2 hover:text-orange-600 transition-colors">من نحن</a>
+                    <a href="#" class="block text-gray-800 font-medium text-lg py-2 hover:text-orange-600 transition-colors">رؤيتنا</a>
+                    <a href="#" class="block text-gray-800 font-medium text-lg py-2 hover:text-orange-600 transition-colors">خدماتنا</a>
+                    <a href="#" class="block text-gray-800 font-medium text-lg py-2 hover:text-orange-600 transition-colors">شركاؤنا</a>
+                    <a href="#" class="block text-gray-800 font-medium text-lg py-2 hover:text-orange-600 transition-colors">تواصل معنا</a>
+                </nav>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        }
+        
+        // Close mobile menu when clicking outside
+        document.addEventListener('click', function(event) {
+            const menu = document.getElementById('mobile-menu');
+            const menuButton = event.target.closest('[onclick="toggleMobileMenu()"]');
+            
+            if (!menu.contains(event.target) && !menuButton && !menu.classList.contains('hidden')) {
+                menu.classList.add('hidden');
+            }
+        });
+    </script>
+</body>
+</html>
